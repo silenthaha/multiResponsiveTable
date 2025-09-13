@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ms">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Multiple Table Responsive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      :root {
+        --bg: #0b1220;
+        --card: #121a2b;
+        --muted: #8aa0c6;
+        --text: #e7eefc;
+        --accent: #4f8cff;
+        --danger: #ff647c;
+        --success: #17d19b;
+        --warning: #ffcc66;
+        --border: #1d2942;
+      }
+    </style>
+    <body>
+      <div class="wrap">
+        <h1>Multiple Table Responsive</h1>
+        <p class="lead">
+          Contoh dashboard dengan 3 jadual: <strong>Inventori</strong>,
+          <strong>Pengguna</strong>, dan <strong>Transaksi</strong>. Boleh tarik
+          data terus dari Google Sheets (Apps Script) atau gunakan data mock
+          dahulu.
+        </p>
+
+        <!-- Bahagian untuk carian -->
+        <div class="toolbar">
+          <input
+            id="globalSearch"
+            type="search"
+            placeholder="Cari merentas semua jadual… (nama, id, status, dsb.)"
+          />
+          <button id="reloadBtn" title="Muat semula dari sumber">
+            Muat Semula
+          </button>
+          <span class="badge" id="sourceBadge"
+            >Sumber: <strong id="sourceName">mock</strong></span
+          >
+        </div>
+
+        <!-- Bahagian (aku tak pasti) -->
+        <div class="grid" id="cards"><!-- Kad Jadual dijana oleh JS --></div>
+      </div>
+      <template id="tableCardTpl">
+        <section class="card">
+          <header>
+            <h2 class="title"></h2>
+            <span class="status">Baris: <span class="rowsCount">0</span></span>
+          </header>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr class="thead-row"></tr>
+              </thead>
+              <tbody class="tbody"></tbody>
+            </table>
+          </div>
+          <div class="pager">
+            <button class="prev">‹</button>
+            <span class="muted pageinfo">Halaman 1</span>
+            <button class="next">›</button>
+          </div>
+        </section>
+      </template>
+
+      <script defer src="app.js"></script>
+    </body>
+  </head>
+</html>
